@@ -19,10 +19,10 @@ const mixForm = document.querySelector('[data-product="Мікс"]');
 const mixSticks = document.querySelector('#mix-sticks');
 const mixHearts = document.querySelector('#mix-hearts');
 const mixButtons = Array.from(mixForm.querySelectorAll('[data-mix-step]'));
-const order = document.querySelector('#order');
-const orderText = document.querySelector('#order-text');
-const orderSms = document.querySelector('#order-sms');
 const orderStatus = document.querySelector('#order-status');
+const submitOrder = checkout.querySelector('button[type="submit"]');
+let onlineOrder;
+let submitting = false;
 const formatPrice = new Intl.NumberFormat('uk-UA', {
   style: 'currency',
   currency: 'UAH',
@@ -90,6 +90,7 @@ function renderCart() {
       const action = change === -1 && item.count === 1 ? 'Видалити' : change === -1 ? 'Зменшити кількість' : 'Збільшити кількість';
       button.setAttribute('aria-label', `${action}: ${item.product} · ${item.size} шт.`);
       button.addEventListener('click', () => {
+        if (submitting) return;
         item.count += change;
         if (item.count === 0) items.splice(index, 1);
         updateCart();
@@ -113,7 +114,6 @@ function updateCart() {
   } catch {
     // Keep the in-memory cart usable when persistence is disabled.
   }
-  order.hidden = true;
   orderStatus.textContent = '';
   renderCart();
 }
@@ -149,13 +149,13 @@ updateMix();
 
 giftWrap.addEventListener('change', () => {
   giftMessage.hidden = !giftWrap.checked;
-  order.hidden = true;
 });
-giftNote.addEventListener('input', () => { order.hidden = true; });
+giftNote.addEventListener('input', () => { orderStatus.textContent = ''; });
 
 productForms.forEach((form) => {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    if (submitting) return;
     const product = form.dataset.product;
     const size = new FormData(form).get('quantity');
     if (!Object.hasOwn(prices, size)) return;
@@ -176,13 +176,12 @@ productForms.forEach((form) => {
 for (const field of [customer, customerPhone]) {
   field.addEventListener('input', () => {
     field.setCustomValidity('');
-    order.hidden = true;
-  });
+    });
 }
 
-checkout.addEventListener('submit', (event) => {
+checkout.addEventListener('submit', async (event) => {
   event.preventDefault();
-  if (items.length === 0) return;
+  if (submitting || items.length === 0) return;
   const name = customer.value.trim();
   if (!name) {
     customer.setCustomValidity('Вкажіть ваше ім’я.');
@@ -198,39 +197,35 @@ checkout.addEventListener('submit', (event) => {
     return;
   }
 
-  const lines = items.map(({ product, size, count, sticks }) => {
-    const mix = Number.isInteger(sticks) ? ` (палички: ${sticks}, сердечка: ${size - sticks})` : '';
-    return `• ${product}, ${size} шт.${mix} × ${count} — ${formatPrice(prices[size] * count)}`;
-  });
-  const gift = giftWrap.checked ? ['Подарункове пакування: так'] : [];
-  if (giftWrap.checked && giftNote.value.trim()) gift.push(`Привітання: ${giftNote.value.trim()}`);
-  orderText.value = [
-    'Вітаю! Хочу замовити в Cocoa Crush.',
-    `Ім’я: ${name}`,
-    `Телефон: ${phone}`,
-    ...lines,
-    ...gift,
-    `Сума за набори: ${formatPrice(getTotal())}`,
-  ].join('\n');
+  const payload = { name, phone, items, gift: giftWrap.checked, note: giftWrap.checked ? giftNote.value.trim() : '' };
+  const snapshot = JSON.stringify(payload);
+  if (onlineOrder?.snapshot !== snapshot) onlineOrder = { snapshot, id: crypto.randomUUID() };
+  const id = onlineOrder.id;
 
-  const appleMobile = /iP(?:hone|ad|od)/.test(navigator.userAgent)
-    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const separator = appleMobile ? '&' : '?';
-  const recipient = orderSms.getAttribute('href').split(/[?&]/)[0];
-  orderSms.setAttribute('href', `${recipient}${separator}body=${encodeURIComponent(orderText.value)}`);
-  orderStatus.textContent = '';
-  order.hidden = false;
-  document.querySelector('#order-title').focus();
-});
-
-document.querySelector('#copy-order').addEventListener('click', async () => {
+  submitting = true;
+  submitOrder.disabled = true;
+  checkout.setAttribute('aria-busy', 'true');
+  orderStatus.textContent = 'Надсилаємо замовлення…';
   try {
-    await navigator.clipboard.writeText(orderText.value);
-    orderStatus.textContent = 'Замовлення скопійовано.';
+    const response = await fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...payload, id }),
+    });
+    const result = await response.json();
+    if (!response.ok || !result.ok || result.id !== id) throw new Error('Order was not confirmed');
+    items.length = 0;
+    checkout.reset();
+    giftMessage.hidden = true;
+    onlineOrder = undefined;
+    updateCart();
+    orderStatus.textContent = 'Замовлення отримано! Ми зв’яжемося з вами для підтвердження.';
   } catch {
-    orderText.focus();
-    orderText.select();
-    orderStatus.textContent = 'Текст виділено. Скопіюйте його вручну.';
+    orderStatus.textContent = 'Не вдалося підтвердити замовлення. Спробуйте ще раз.';
+  } finally {
+    submitting = false;
+    submitOrder.disabled = false;
+    checkout.removeAttribute('aria-busy');
   }
 });
 
