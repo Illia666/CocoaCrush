@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8f3">
+  <meta name="description" content="Cocoa Crush — шоколадні палички, сердечка та мікси з цукатами й горіхами.">
+  <title>Cocoa Crush — шоколадні набори</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="shop.js?v=checkout-phone" defer></script>
+</head>
+<body>
+<header class="top wrap">
+  <a class="wordmark" href="#top" aria-label="Cocoa Crush — на початок">cocoa<span>crush</span>.</a>
+  <nav aria-label="Навігація"><a href="#sets">Набори</a></nav>
+  <button class="cart-toggle" id="open-cart" type="button">Кошик <span id="cart-count">0</span></button>
+</header>
+<main id="top">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="intro">
+      <p class="eyebrow">Шоколад із цукатами й горіхами</p>
+      <h1 id="hero-title">Шоколад,<br> <em>в який<br class="desktop-break"> закохуєшся.</em></h1>
+      <a class="button" href="#sets">Обрати набір</a>
+    </div>
+    <figure class="hero-photo">
+      <img src="images/box-retouched.jpg" width="1200" height="900" alt="Шоколад із цукатами та горіхами в білій коробці" fetchpriority="high">
+    </figure>
+  </section>
+  <section class="catalog wrap" id="sets" aria-labelledby="sets-title">
+    <div class="section-head">
+      <h2 id="sets-title">Шоколадні набори</h2>
+      <p>Палички, сердечка або мікс. Оберіть розмір набору й додайте його в кошик.</p>
+    </div>
+    <div class="grid">
+      <article class="product">
+        <img src="images/bars-retouched.jpg" width="1050" height="700" alt="Шоколадні палички з горіхами й цукатами" loading="lazy">
+        <div class="card">
+          <h3>Палички</h3>
+          <p>Шоколадні палички з цукатами й горіхами.</p>
+          <form data-product="Палички">
+            <fieldset><legend>Кількість паличок</legend>
+              <label><input type="radio" name="quantity" value="3" checked><span>3 шт.<small>120 ₴</small></span></label>
+              <label><input type="radio" name="quantity" value="6"><span>6 шт.<small>240 ₴</small></span></label>
+              <label><input type="radio" name="quantity" value="9"><span>9 шт.<small>360 ₴</small></span></label>
+            </fieldset>
+            <button class="button" type="submit">У кошик</button>
+          </form>
+        </div>
+      </article>
+      <article class="product">
+        <img src="images/hearts-retouched.jpg" width="1050" height="700" alt="Світлі та темні шоколадні сердечка" loading="lazy">
+        <div class="card">
+          <h3>Сердечка</h3>
+          <p>Фігурний шоколад із цукатами й горіхами.</p>
+          <form data-product="Сердечка">
+            <fieldset><legend>Кількість сердечок</legend>
+              <label><input type="radio" name="quantity" value="3" checked><span>3 шт.<small>120 ₴</small></span></label>
+              <label><input type="radio" name="quantity" value="6"><span>6 шт.<small>240 ₴</small></span></label>
+              <label><input type="radio" name="quantity" value="9"><span>9 шт.<small>360 ₴</small></span></label>
+            </fieldset>
+            <button class="button" type="submit">У кошик</button>
+          </form>
+        </div>
+      </article>
+      <article class="product">
+        <div class="mix-photos">
+          <img src="images/bars-retouched.jpg" width="1050" height="700" alt="Шоколадні палички" loading="lazy">
+          <img src="images/hearts-retouched.jpg" width="1050" height="700" alt="Шоколадні сердечка" loading="lazy">
+        </div>
+        <div class="card">
+          <h3>Мікс</h3>
+          <p>Палички й сердечка в одному наборі.</p>
+          <form data-product="Мікс">
+            <fieldset><legend>Кількість у міксі</legend>
+              <label><input type="radio" name="quantity" value="3" checked><span>3 шт.<small>120 ₴</small></span></label>
+              <label><input type="radio" name="quantity" value="6"><span>6 шт.<small>240 ₴</small></span></label>
+              <label><input type="radio" name="quantity" value="9"><span>9 шт.<small>360 ₴</small></span></label>
+            </fieldset>
+            <button class="button" type="submit">У кошик</button>
+          </form>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="story wrap" aria-labelledby="story-title">
+    <div class="story-copy">
+      <h2 id="story-title">Шоколад, який хочеться розсмакувати</h2>
+      <p>Шоколад тане, горіхи додають хрускоту, а цукати залишають солодкий фруктовий післясмак. Оберіть палички до кави, сердечка для маленького подарунка або мікс, щоб спробувати обидві форми.</p>
+    </div>
+    <div class="ingredients">
+      <h3>Склад</h3>
+      <dl>
+        <div><dt>Шоколад</dt><dd>Основа паличок і сердечок.</dd></div>
+        <div><dt>Цукати</dt><dd>Фруктові шматочки, що додають солодкості.</dd></div>
+        <div><dt>Горіхи</dt><dd>Хрусткі шматочки в шоколаді.</dd></div>
+      </dl>
+      <p><strong>Містить горіхи.</strong> Повний склад конкретного набору можна уточнити за телефоном.</p>
+    </div>
+  </section>
+  <section class="details wrap" id="details" aria-labelledby="details-title">
+    <h2 id="details-title">Деталі</h2>
+    <div>
+      <details><summary>Що входить до міксу?</summary><p>Шоколадні палички та сердечка. Кількість на картці — це їхня загальна кількість у наборі.</p></details>
+      <details><summary>Як узгодити доставку?</summary><p>Спосіб, вартість і терміни доставки узгодимо під час підтвердження замовлення.</p></details>
+      <details><summary>Як замовити?</summary><p>Додайте набори в кошик, сформуйте замовлення й надішліть його через SMS. Також можна зателефонувати.</p></details>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <a class="wordmark" href="#top">cocoa<span>crush</span>.</a>
+    <a class="phone" href="tel:+380689447217">+380 68 944 72 17</a>
+  </div>
+</footer>
+<div class="cart-notice" id="cart-notice" hidden>
+  <span role="status" id="cart-status"></span>
+  <button type="button" id="view-cart">До кошика</button>
+</div>
+<dialog id="cart" aria-labelledby="cart-title">
+  <header class="cart-header">
+    <h2 id="cart-title">Ваш кошик</h2>
+    <form method="dialog"><button class="close" aria-label="Закрити кошик">×</button></form>
+  </header>
+  <div id="cart-empty" class="cart-empty">
+    <img src="images/box-retouched.jpg" alt="" width="1200" height="900" loading="lazy">
+    <h3>У кошику поки порожньо</h3>
+    <p>Оберіть палички, сердечка або мікс.</p>
+    <a class="button" id="browse-sets" href="#sets">Переглянути набори</a>
+  </div>
+  <div id="cart-content" hidden>
+    <ul class="cart-items" id="cart-items"></ul>
+    <div class="cart-summary">
+      <p class="cart-total">Сума за набори <strong id="cart-total"></strong></p>
+      <form class="checkout" id="checkout">
+        <label for="customer">Ваше ім’я</label>
+        <input id="customer" name="customer" autocomplete="given-name" maxlength="50" required>
+        <label for="customer-phone">Ваш номер телефону</label>
+        <input id="customer-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+380 XX XXX XX XX" required>
+        <button class="button" type="submit">Сформувати замовлення</button>
+      </form>
+      <section class="order" id="order" aria-labelledby="order-title" hidden>
+        <h3 id="order-title" tabindex="-1">Замовлення готове до надсилання</h3>
+        <p>Відкрийте застосунок повідомлень і надішліть SMS магазину. Підтвердження та доставку узгодимо після отримання.</p>
+        <label for="order-text">Текст замовлення</label>
+        <textarea id="order-text" readonly rows="5"></textarea>
+        <div class="order-actions">
+          <a class="button" id="order-sms" href="sms:+380689447217">Відкрити SMS</a>
+          <button class="cart-toggle" id="copy-order" type="button">Скопіювати</button>
+        </div>
+        <p id="order-status" role="status"></p>
+      </section>
+    </div>
+  </div>
+  <div class="cart-help"><span>Допомога із замовленням</span><a class="phone" href="tel:+380689447217">+380 68 944 72 17</a></div>
+</dialog>
+</body>
+</html>
