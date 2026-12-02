@@ -12,6 +12,13 @@ const cartNotice = document.querySelector('#cart-notice');
 const checkout = document.querySelector('#checkout');
 const customer = document.querySelector('#customer');
 const customerPhone = document.querySelector('#customer-phone');
+const giftWrap = document.querySelector('#gift-wrap');
+const giftMessage = document.querySelector('#gift-message');
+const giftNote = document.querySelector('#gift-note');
+const mixForm = document.querySelector('[data-product="Мікс"]');
+const mixSticks = document.querySelector('#mix-sticks');
+const mixHearts = document.querySelector('#mix-hearts');
+const mixButtons = Array.from(mixForm.querySelectorAll('[data-mix-step]'));
 const order = document.querySelector('#order');
 const orderText = document.querySelector('#order-text');
 const orderSms = document.querySelector('#order-sms');
@@ -65,7 +72,9 @@ function renderCart() {
     const title = document.createElement('strong');
     title.textContent = item.product;
     const size = document.createElement('span');
-    size.textContent = `${item.size} шт. у наборі`;
+    size.textContent = Number.isInteger(item.sticks)
+      ? `Палички: ${item.sticks} · Сердечка: ${item.size - item.sticks}`
+      : `${item.size} шт. у наборі`;
     const price = document.createElement('span');
     price.className = 'cart-item-price';
     price.textContent = formatPrice(prices[item.size] * item.count);
@@ -119,6 +128,31 @@ document.querySelector('#open-cart').addEventListener('click', openCart);
 document.querySelector('#view-cart').addEventListener('click', openCart);
 document.querySelector('#browse-sets').addEventListener('click', () => cart.close());
 
+function updateMix(change = 0) {
+  const total = Number(new FormData(mixForm).get('quantity'));
+  const sticks = Math.max(1, Math.min(Number(mixSticks.value) + change, total - 1));
+  mixSticks.value = String(sticks);
+  mixHearts.value = String(total - sticks);
+  for (const button of mixButtons) {
+    const next = sticks + Number(button.dataset.mixStep);
+    button.setAttribute('aria-disabled', String(next < 1 || next >= total));
+  }
+}
+
+for (const button of mixButtons) {
+  button.addEventListener('click', () => {
+    if (button.getAttribute('aria-disabled') === 'false') updateMix(Number(button.dataset.mixStep));
+  });
+}
+mixForm.addEventListener('change', () => updateMix());
+updateMix();
+
+giftWrap.addEventListener('change', () => {
+  giftMessage.hidden = !giftWrap.checked;
+  order.hidden = true;
+});
+giftNote.addEventListener('input', () => { order.hidden = true; });
+
 productForms.forEach((form) => {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -126,9 +160,10 @@ productForms.forEach((form) => {
     const size = new FormData(form).get('quantity');
     if (!Object.hasOwn(prices, size)) return;
 
-    const existing = items.find((item) => item.product === product && item.size === size);
+    const sticks = form === mixForm ? Number(mixSticks.value) : undefined;
+    const existing = items.find((item) => item.product === product && item.size === size && item.sticks === sticks);
     if (existing) existing.count += 1;
-    else items.push({ product, size, count: 1 });
+    else items.push({ product, size, count: 1, sticks });
 
     updateCart();
     cartNotice.hidden = false;
@@ -163,14 +198,18 @@ checkout.addEventListener('submit', (event) => {
     return;
   }
 
-  const lines = items.map(({ product, size, count }) => (
-    `• ${product}, ${size} шт. × ${count} — ${formatPrice(prices[size] * count)}`
-  ));
+  const lines = items.map(({ product, size, count, sticks }) => {
+    const mix = Number.isInteger(sticks) ? ` (палички: ${sticks}, сердечка: ${size - sticks})` : '';
+    return `• ${product}, ${size} шт.${mix} × ${count} — ${formatPrice(prices[size] * count)}`;
+  });
+  const gift = giftWrap.checked ? ['Подарункове пакування: так'] : [];
+  if (giftWrap.checked && giftNote.value.trim()) gift.push(`Привітання: ${giftNote.value.trim()}`);
   orderText.value = [
     'Вітаю! Хочу замовити в Cocoa Crush.',
     `Ім’я: ${name}`,
     `Телефон: ${phone}`,
     ...lines,
+    ...gift,
     `Сума за набори: ${formatPrice(getTotal())}`,
   ].join('\n');
 

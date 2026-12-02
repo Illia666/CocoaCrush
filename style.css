@@ -208,3 +208,34 @@ body:has(#cart[open]) { overflow: hidden; }
     border-radius: 1.65rem 0 0 1.65rem;
   }
 }
+
+.product-facts { margin: 0 0 1rem; color: var(--deep); }
+.product-facts summary { padding-block: .55rem; }
+.card .product-facts p { margin: 0 0 .8rem; font-size: .9rem; }
+.mix-choice {
+  margin-bottom: .85rem;
+  padding: .85rem;
+  border: 1px solid var(--line);
+  border-radius: .9rem;
+  background: #fff3f5;
+}
+.mix-choice h4 { margin: 0 0 .35rem; font-size: 1rem; }
+.mix-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 48px; }
+.mix-row + .mix-row { margin-top: .3rem; border-top: 1px solid var(--line); padding-top: .3rem; }
+.mix-stepper {
+  display: grid;
+  grid-template-columns: 44px 2rem 44px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fffdfb;
+}
+.mix-stepper button { min-height: 44px; border: 0; border-radius: 50%; background: var(--rose); font-size: 1.25rem; font-weight: 700; }
+.mix-stepper button[aria-disabled="true"] { background: transparent; color: #896872; cursor: default; }
+.mix-choice output { text-align: center; font-weight: 750; }
+#mix-hearts { display: grid; place-items: center; width: 44px; height: 36px; border-radius: 999px; background: #fffdfb; }
+.gift-choice { display: flex; align-items: center; gap: .65rem; min-height: 44px; }
+.checkout .gift-choice input { width: 1.2rem; min-height: 1.2rem; margin: 0; accent-color: var(--accent); }
+.gift-message:not([hidden]) { display: grid; gap: .45rem; }
+.checkout textarea { width: 100%; padding: .6rem; border: 1px solid var(--line); border-radius: .5rem; color: var(--ink); background: #fffdfb; font: inherit; }
+.gift-message p { font-size: .875rem; }
