@@ -1,7 +1,7 @@
 // ВАЖЛИВО: вставте сюди адресу розгорнутого Apps Script (закінчується на /exec).
 const ORDER_URL = 'https://script.google.com/macros/s/AKfycbwutzo4ALNvIQqPzxJRkhXZeqh7jVRthuFrOeL9moVpPeLAPDiWn6rPR1lMwkh45OSJ3w/exec';
 
-const prices = { 3: 120, 6: 240, 9: 360 };
+const prices = { 1: 40, 3: 120, 6: 240, 9: 360 };
 const storageKey = 'cocoa-crush-cart';
 const productForms = Array.from(document.querySelectorAll('[data-product]'));
 const products = new Map(productForms.map((form) => [
