@@ -1,3 +1,6 @@
+// ВАЖЛИВО: вставте сюди адресу розгорнутого Apps Script (закінчується на /exec).
+const ORDER_URL = 'https://script.google.com/macros/s/AKfycbwutzo4ALNvIQqPzxJRkhXZeqh7jVRthuFrOeL9moVpPeLAPDiWn6rPR1lMwkh45OSJ3w/exec';
+
 const prices = { 3: 120, 6: 240, 9: 360 };
 const storageKey = 'cocoa-crush-cart';
 const productForms = Array.from(document.querySelectorAll('[data-product]'));
@@ -202,27 +205,42 @@ checkout.addEventListener('submit', async (event) => {
   if (onlineOrder?.snapshot !== snapshot) onlineOrder = { snapshot, id: crypto.randomUUID() };
   const id = onlineOrder.id;
 
+  if (!ORDER_URL.startsWith('https://script.google.com/') || !ORDER_URL.endsWith('/exec')) {
+    console.error('ORDER_URL не налаштовано: вставте адресу Apps Script (/exec) у dist/shop.js');
+    orderStatus.textContent = 'Замовлення тимчасово недоступне. Зателефонуйте нам, будь ласка.';
+    return;
+  }
+
   submitting = true;
   submitOrder.disabled = true;
   checkout.setAttribute('aria-busy', 'true');
   orderStatus.textContent = 'Надсилаємо замовлення…';
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 25000);
   try {
-    const response = await fetch('/api/orders', {
+    // text/plain — «простий» запит без CORS-preflight, який Apps Script не підтримує
+    const response = await fetch(ORDER_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ ...payload, id }),
+      redirect: 'follow',
+      signal: controller.signal,
     });
-    const result = await response.json();
-    if (!response.ok || !result.ok || result.id !== id) throw new Error('Order was not confirmed');
+    const text = await response.text();
+    let result;
+    try { result = JSON.parse(text); } catch { throw new Error('Неочікувана відповідь: ' + text.slice(0, 200)); }
+    if (!result.ok || result.id !== id) throw new Error('Сервер відхилив замовлення: ' + (result.error || 'невідомо'));
     items.length = 0;
     checkout.reset();
     giftMessage.hidden = true;
     onlineOrder = undefined;
     updateCart();
     orderStatus.textContent = 'Замовлення отримано! Ми зв’яжемося з вами для підтвердження.';
-  } catch {
+  } catch (error) {
+    console.error('Помилка оформлення замовлення:', error);
     orderStatus.textContent = 'Не вдалося підтвердити замовлення. Спробуйте ще раз.';
   } finally {
+    clearTimeout(timer);
     submitting = false;
     submitOrder.disabled = false;
     checkout.removeAttribute('aria-busy');
