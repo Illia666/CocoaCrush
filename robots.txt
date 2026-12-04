@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://illia666.github.io/CocoaCrush/sitemap.xml

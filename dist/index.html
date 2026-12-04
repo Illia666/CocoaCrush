@@ -4,15 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff8f3">
-  <meta name="description" content="Cocoa Crush — шоколадні палички, сердечка та мікси з цукатами й горіхами.">
-  <title>Cocoa Crush — шоколадні набори</title>
-  <link rel="stylesheet" href="style.css?v=sheet-2">
-  <script src="shop.js?v=sheet-2" defer></script>
+  <meta name="description" content="Шоколадні палички, сердечка та мікси з цукатами й горіхами. Оберіть набір, додайте подарункове пакування й привітання — доставка Новою поштою.">
+  <title>Cocoa Crush — шоколадні набори з цукатами й горіхами</title>
+  <link rel="canonical" href="https://illia666.github.io/CocoaCrush/dist/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:site_name" content="Cocoa Crush">
+  <meta property="og:title" content="Cocoa Crush — шоколад, в який закохуєшся">
+  <meta property="og:description" content="Шоколадні палички, сердечка та мікси з цукатами й горіхами. Подарункове пакування й привітання.">
+  <meta property="og:url" content="https://illia666.github.io/CocoaCrush/dist/">
+  <meta property="og:image" content="https://illia666.github.io/CocoaCrush/dist/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Шоколад із цукатами та горіхами в білій коробці">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Prata&display=swap">
+  <link rel="preload" as="image" href="images/box-800.webp" imagesrcset="images/box-480.webp 480w, images/box-800.webp 800w, images/box-1200.webp 1200w" imagesizes="(min-width: 720px) 50vw, 100vw">
+  <link rel="stylesheet" href="style.css?v=2026-12-03">
+  <script src="shop.js?v=2026-12-03" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Store","name":"Cocoa Crush","url":"https://illia666.github.io/CocoaCrush/dist/","image":"https://illia666.github.io/CocoaCrush/dist/images/og.jpg","telephone":"+380689447217","priceRange":"40–360 UAH"},{"@type":"Product","name":"Шоколадні палички з цукатами й горіхами","image":"https://illia666.github.io/CocoaCrush/dist/images/bars-1050.webp","brand":"Cocoa Crush","offers":{"@type":"AggregateOffer","priceCurrency":"UAH","lowPrice":"40","highPrice":"360","availability":"https://schema.org/InStock"}},{"@type":"Product","name":"Шоколадні сердечка з цукатами й горіхами","image":"https://illia666.github.io/CocoaCrush/dist/images/hearts-1050.webp","brand":"Cocoa Crush","offers":{"@type":"AggregateOffer","priceCurrency":"UAH","lowPrice":"40","highPrice":"360","availability":"https://schema.org/InStock"}},{"@type":"Product","name":"Мікс паличок і сердечок","image":"https://illia666.github.io/CocoaCrush/dist/images/box-1200.webp","brand":"Cocoa Crush","offers":{"@type":"AggregateOffer","priceCurrency":"UAH","lowPrice":"120","highPrice":"360","availability":"https://schema.org/InStock"}}]}</script>
 </head>
 <body>
+<aside class="season" id="season" hidden><p><span>Новий рік поруч: подарункове пакування й привітання — у кошику.</span> <a href="#new-year">Новорічний набір</a></p></aside>
 <header class="top wrap">
   <a class="wordmark" href="#top" aria-label="Cocoa Crush — на початок">cocoa<span>crush</span>.</a>
-  <nav aria-label="Навігація"><a href="#sets">Набори</a></nav>
+  <nav aria-label="Навігація"><a href="#sets">Набори</a><a href="#gallery">Галерея</a></nav>
   <button class="cart-toggle" id="open-cart" type="button">Кошик <span id="cart-count">0</span></button>
 </header>
 <main id="top">
@@ -23,7 +44,8 @@
       <a class="button" href="#sets">Обрати набір</a>
     </div>
     <figure class="hero-photo">
-      <img src="images/box-retouched.jpg" width="1200" height="900" alt="Шоколад із цукатами та горіхами в білій коробці" fetchpriority="high">
+      <img src="images/box-800.webp" srcset="images/box-480.webp 480w, images/box-800.webp 800w, images/box-1200.webp 1200w" sizes="(min-width: 720px) 50vw, 100vw" data-thumb="images/box-480.webp" width="1200" height="900" alt="Шоколад із цукатами та горіхами в білій коробці" fetchpriority="high">
+      <p class="sticker"><span>від</span><strong>40 ₴</strong><span>за шт.</span></p>
     </figure>
   </section>
   <section class="catalog wrap" id="sets" aria-labelledby="sets-title">
@@ -32,8 +54,41 @@
       <p>Палички, сердечка або мікс. Оберіть розмір набору й додайте його в кошик.</p>
     </div>
     <div class="grid">
+      <article class="product product--ny" id="new-year" hidden>
+        <img src="images/hearts-800.webp" srcset="images/hearts-480.webp 480w, images/hearts-800.webp 800w, images/hearts-1050.webp 1050w" sizes="(min-width: 720px) 46vw, 100vw" data-thumb="images/hearts-480.webp" width="1050" height="700" alt="Шоколадні сердечка й палички з горіхами" loading="lazy">
+        <div class="card">
+          <h3>Новорічний набір</h3>
+          <p>Мікс паличок і сердечок, зібраний як подарунок. Склад обираєте самі, а подарункове пакування вже відмічено в кошику — додайте лише привітання.</p>
+          <details class="product-facts">
+            <summary>Вага, склад і зберігання</summary>
+            <p><strong>Вага:</strong> уточнюється для кожного набору.<br>
+            <strong>Основні інгредієнти:</strong> шоколад, цукати, горіхи.<br>
+            <strong>Алергени:</strong> містить горіхи. Повний склад і можливі сліди інших алергенів уточнюйте перед замовленням.<br>
+            <strong>Зберігання:</strong> у сухому прохолодному місці, подалі від сонця. Термін придатності уточнюється.</p>
+          </details>
+          <form data-product="Новорічний набір" data-mix>
+            <fieldset><legend>Кількість у наборі</legend>
+              <label><input type="radio" name="quantity" value="6" checked><span>6 шт.<small>240 ₴</small></span></label>
+              <label><input type="radio" name="quantity" value="9"><span>9 шт.<small>360 ₴</small></span></label>
+            </fieldset>
+            <section class="mix-choice" aria-label="Склад новорічного набору">
+              <h4>Зберіть склад</h4>
+              <div class="mix-row">
+                <strong>Палички</strong>
+                <div class="mix-stepper">
+                  <button type="button" data-mix-step="-1" aria-label="На одну паличку менше">−</button>
+                  <output class="mix-sticks" aria-label="Кількість паличок">3</output>
+                  <button type="button" data-mix-step="1" aria-label="На одну паличку більше">+</button>
+                </div>
+              </div>
+              <div class="mix-row"><strong>Сердечка</strong><output class="mix-hearts" aria-label="Кількість сердечок">3</output></div>
+            </section>
+            <button class="button" type="submit">У кошик</button>
+          </form>
+        </div>
+      </article>
       <article class="product">
-        <img src="images/bars-retouched.jpg" width="1050" height="700" alt="Шоколадні палички з горіхами й цукатами" loading="lazy">
+        <img src="images/bars-800.webp" srcset="images/bars-480.webp 480w, images/bars-800.webp 800w, images/bars-1050.webp 1050w" sizes="(min-width: 720px) 34vw, 100vw" data-thumb="images/bars-480.webp" width="1050" height="700" alt="Шоколадні палички з горіхами й цукатами" loading="lazy">
         <div class="card">
           <h3>Палички</h3>
           <p>Шоколадні палички з цукатами й горіхами.</p>
@@ -56,7 +111,7 @@
         </div>
       </article>
       <article class="product">
-        <img src="images/hearts-retouched.jpg" width="1050" height="700" alt="Світлі та темні шоколадні сердечка" loading="lazy">
+        <img src="images/hearts-800.webp" srcset="images/hearts-480.webp 480w, images/hearts-800.webp 800w, images/hearts-1050.webp 1050w" sizes="(min-width: 720px) 34vw, 100vw" data-thumb="images/hearts-480.webp" width="1050" height="700" alt="Світлі та темні шоколадні сердечка" loading="lazy">
         <div class="card">
           <h3>Сердечка</h3>
           <p>Фігурний шоколад із цукатами й горіхами.</p>
@@ -80,8 +135,8 @@
       </article>
       <article class="product">
         <div class="mix-photos">
-          <img src="images/bars-retouched.jpg" width="1050" height="700" alt="Шоколадні палички" loading="lazy">
-          <img src="images/hearts-retouched.jpg" width="1050" height="700" alt="Шоколадні сердечка" loading="lazy">
+          <img src="images/bars-800.webp" srcset="images/bars-480.webp 480w, images/bars-800.webp 800w, images/bars-1050.webp 1050w" sizes="(min-width: 720px) 34vw, 100vw" data-thumb="images/bars-480.webp" width="1050" height="700" alt="Шоколадні палички" loading="lazy">
+          <img src="images/hearts-800.webp" srcset="images/hearts-480.webp 480w, images/hearts-800.webp 800w, images/hearts-1050.webp 1050w" sizes="(min-width: 720px) 34vw, 100vw" data-thumb="images/hearts-480.webp" width="1050" height="700" alt="Шоколадні сердечка" loading="lazy">
         </div>
         <div class="card">
           <h3>Мікс</h3>
@@ -93,29 +148,46 @@
             <strong>Алергени:</strong> містить горіхи. Повний склад і можливі сліди інших алергенів уточнюйте перед замовленням.<br>
             <strong>Зберігання:</strong> у сухому прохолодному місці, подалі від сонця. Термін придатності уточнюється.</p>
           </details>
-          <form data-product="Мікс">
+          <form data-product="Мікс" data-mix>
             <fieldset><legend>Кількість у міксі</legend>
               <label><input type="radio" name="quantity" value="3" checked><span>3 шт.<small>120 ₴</small></span></label>
               <label><input type="radio" name="quantity" value="6"><span>6 шт.<small>240 ₴</small></span></label>
               <label><input type="radio" name="quantity" value="9"><span>9 шт.<small>360 ₴</small></span></label>
             </fieldset>
-            <section class="mix-choice" aria-labelledby="mix-title">
-              <h4 id="mix-title">Зберіть свій мікс</h4>
+            <section class="mix-choice" aria-label="Зберіть свій мікс">
+              <h4>Зберіть свій мікс</h4>
               <div class="mix-row">
                 <strong>Палички</strong>
                 <div class="mix-stepper">
                   <button type="button" data-mix-step="-1" aria-label="На одну паличку менше">−</button>
-                  <output id="mix-sticks" aria-label="Кількість паличок">1</output>
+                  <output class="mix-sticks" aria-label="Кількість паличок">1</output>
                   <button type="button" data-mix-step="1" aria-label="На одну паличку більше">+</button>
                 </div>
               </div>
-              <div class="mix-row"><strong>Сердечка</strong><output id="mix-hearts" aria-label="Кількість сердечок">2</output></div>
+              <div class="mix-row"><strong>Сердечка</strong><output class="mix-hearts" aria-label="Кількість сердечок">2</output></div>
             </section>
             <button class="button" type="submit">У кошик</button>
           </form>
         </div>
       </article>
     </div>
+  </section>
+    <section class="gallery wrap" id="gallery" aria-labelledby="gallery-title">
+    <div class="section-head">
+      <h2 id="gallery-title">Крупним планом</h2>
+      <p>Горіхи, цукати й шоколад — так вони виглядають у наборах.</p>
+    </div>
+    <div class="gallery-grid">
+      <figure><img src="images/g-cashew.webp" width="520" height="520" alt="Кеш’ю й вишня в шоколаді" loading="lazy"></figure>
+      <figure><img src="images/g-foil.webp" width="600" height="500" alt="Шоколадні палички зі сріблястою поливою" loading="lazy"></figure>
+      <figure><img src="images/g-almond.webp" width="500" height="440" alt="Біле шоколадне сердечко з мигдалем" loading="lazy"></figure>
+      <figure><img src="images/g-heart.webp" width="490" height="490" alt="Молочне шоколадне сердечко з мигдалем" loading="lazy"></figure>
+      <figure><img src="images/g-ruby.webp" width="520" height="520" alt="Рожевий шоколад із кокосовою стружкою" loading="lazy"></figure>
+    </div>
+  </section>
+  <section class="reviews wrap" id="reviews" aria-labelledby="reviews-title" hidden>
+    <div class="section-head"><h2 id="reviews-title">Відгуки</h2></div>
+    <div class="review-list" id="review-list"></div>
   </section>
   <section class="story wrap" aria-labelledby="story-title">
     <div class="story-copy">
@@ -136,7 +208,8 @@
     <h2 id="details-title">Деталі</h2>
     <div>
       <details><summary>Що входить до міксу?</summary><p>Шоколадні палички та сердечка. Кількість на картці — це їхня загальна кількість у наборі.</p></details>
-      <details><summary>Як узгодити доставку?</summary><p>Спосіб, вартість і терміни доставки узгодимо під час підтвердження замовлення.</p></details>
+      <details><summary>Як узгодити доставку?</summary><p>У кошику оберіть «Нова пошта» й вкажіть місто та відділення, або «Узгодити по телефону». Вартість і терміни доставки підтвердимо під час розмови.</p></details>
+      <details><summary>Як додати привітання?</summary><p>Позначте в кошику «Подарункове пакування» й напишіть кілька слів. Можливу доплату за пакування узгодимо під час підтвердження.</p></details>
       <details><summary>Як замовити?</summary><p>Додайте набори в кошик, вкажіть ім’я та телефон і натисніть «Оформити замовлення». Ми зв’яжемося з вами для підтвердження.</p></details>
     </div>
   </section>
@@ -144,9 +217,18 @@
 <footer>
   <div class="wrap foot">
     <a class="wordmark" href="#top">cocoa<span>crush</span>.</a>
+    <nav class="foot-links" aria-label="Зв’язок"><a href="https://t.me/+380689447217" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2.2L11 20l3-3.6 4.4 3.2L21 4Z"/><path d="m9 13.2 7-5.2"/></svg>Telegram</a><a href="viber://chat?number=%2B380689447217"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-7l-4 4v-4H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/></svg>Viber</a><!-- Instagram: <a href="https://instagram.com/ВАШ_НІК">Instagram</a> --></nav>
     <a class="phone" href="tel:+380689447217">+380 68 944 72 17</a>
   </div>
 </footer>
+<div class="contact" id="contact">
+  <ul class="contact-menu" id="contact-menu" hidden>
+    <li><a href="https://t.me/+380689447217" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2.2L11 20l3-3.6 4.4 3.2L21 4Z"/><path d="m9 13.2 7-5.2"/></svg>Telegram</a></li>
+    <li><a href="viber://chat?number=%2B380689447217"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-7l-4 4v-4H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/></svg>Viber</a></li>
+    <li><a href="tel:+380689447217"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg>Подзвонити</a></li>
+  </ul>
+  <button class="contact-toggle" id="contact-toggle" type="button" aria-expanded="false" aria-controls="contact-menu" aria-label="Написати нам"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-7l-4 4v-4H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/></svg><span>Написати нам</span></button>
+</div>
 <div class="cart-notice" id="cart-notice" hidden>
   <span role="status" id="cart-status"></span>
   <button type="button" id="view-cart">До кошика</button>
@@ -157,7 +239,7 @@
     <form method="dialog"><button class="close" aria-label="Закрити кошик">×</button></form>
   </header>
   <div id="cart-empty" class="cart-empty">
-    <img src="images/box-retouched.jpg" alt="" width="1200" height="900" loading="lazy">
+    <img src="images/box-800.webp" srcset="images/box-480.webp 480w, images/box-800.webp 800w, images/box-1200.webp 1200w" sizes="260px" data-thumb="images/box-480.webp" alt="" width="1200" height="900" loading="lazy">
     <h3>У кошику поки порожньо</h3>
     <p>Оберіть палички, сердечка або мікс.</p>
     <a class="button" id="browse-sets" href="#sets">Переглянути набори</a>
@@ -166,17 +248,30 @@
     <ul class="cart-items" id="cart-items"></ul>
     <div class="cart-summary">
       <p class="cart-total">Сума за набори <strong id="cart-total"></strong></p>
+      <p class="cart-note">Доставка не входить у суму: вартість узгодимо під час підтвердження.</p>
       <form class="checkout" id="checkout">
         <label for="customer">Ваше ім’я</label>
         <input id="customer" name="customer" autocomplete="given-name" maxlength="50" required>
         <label for="customer-phone">Ваш номер телефону</label>
         <input id="customer-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+380 XX XXX XX XX" required>
+        <fieldset class="segmented"><legend>Отримання</legend>
+          <label><input type="radio" name="delivery" value="np" checked><span>Нова пошта</span></label>
+          <label><input type="radio" name="delivery" value="call"><span>Узгодити по телефону</span></label>
+        </fieldset>
+        <div class="np-fields" id="np-fields">
+          <label for="city">Місто</label>
+          <input id="city" name="city" autocomplete="address-level2" maxlength="60" required>
+          <label for="branch">Відділення або поштомат</label>
+          <input id="branch" name="branch" maxlength="80" placeholder="Наприклад, відділення №12" required>
+        </div>
         <label class="gift-choice"><input type="checkbox" id="gift-wrap"> Подарункове пакування</label>
         <div class="gift-message" id="gift-message" hidden>
           <label for="gift-note">Привітання (необов’язково)</label>
           <textarea id="gift-note" maxlength="160" rows="2" placeholder="Наприклад, «З днем народження!»"></textarea>
           <p>Можливу доплату за пакування узгодимо під час підтвердження.</p>
         </div>
+        <label for="comment">Коментар до замовлення (необов’язково)</label>
+        <textarea id="comment" name="comment" maxlength="300" rows="2"></textarea>
         <button class="button" type="submit">Оформити замовлення</button>
       </form>
     </div>

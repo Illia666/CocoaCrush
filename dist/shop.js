@@ -1,12 +1,18 @@
 // ВАЖЛИВО: вставте сюди адресу розгорнутого Apps Script (закінчується на /exec).
 const ORDER_URL = 'https://script.google.com/macros/s/AKfycbwutzo4ALNvIQqPzxJRkhXZeqh7jVRthuFrOeL9moVpPeLAPDiWn6rPR1lMwkh45OSJ3w/exec';
 
+// Новорічний блок і банер показуються автоматично з 20 листопада по 10 січня.
+// deadline (необов’язково): 'РРРР-ММ-ДД' — до цієї дати приймаєте новорічні замовлення.
+const NEW_YEAR = { from: '11-20', until: '01-10', deadline: '' };
+// Відгуки: додайте реальні, і розділ «Відгуки» з’явиться сам. Приклад: { name: 'Марія', text: 'Дуже смачно!', product: 'Сердечка' }
+const REVIEWS = [];
+
 const prices = { 1: 40, 3: 120, 6: 240, 9: 360 };
 const storageKey = 'cocoa-crush-cart';
 const productForms = Array.from(document.querySelectorAll('[data-product]'));
 const products = new Map(productForms.map((form) => [
   form.dataset.product,
-  Array.from(form.closest('article').querySelectorAll('img'), (image) => image.getAttribute('src')),
+  Array.from(form.closest('article').querySelectorAll('img'), (image) => image.dataset.thumb || image.getAttribute('src')),
 ]));
 const cart = document.querySelector('#cart');
 const cartItems = document.querySelector('#cart-items');
@@ -18,10 +24,11 @@ const customerPhone = document.querySelector('#customer-phone');
 const giftWrap = document.querySelector('#gift-wrap');
 const giftMessage = document.querySelector('#gift-message');
 const giftNote = document.querySelector('#gift-note');
-const mixForm = document.querySelector('[data-product="Мікс"]');
-const mixSticks = document.querySelector('#mix-sticks');
-const mixHearts = document.querySelector('#mix-hearts');
-const mixButtons = Array.from(mixForm.querySelectorAll('[data-mix-step]'));
+const mixForms = Array.from(document.querySelectorAll('[data-mix]'));
+const deliveryNp = document.querySelector('#np-fields');
+const city = document.querySelector('#city');
+const branch = document.querySelector('#branch');
+const comment = document.querySelector('#comment');
 const orderStatus = document.querySelector('#order-status');
 const submitOrder = checkout.querySelector('button[type="submit"]');
 let onlineOrder;
@@ -131,24 +138,37 @@ document.querySelector('#open-cart').addEventListener('click', openCart);
 document.querySelector('#view-cart').addEventListener('click', openCart);
 document.querySelector('#browse-sets').addEventListener('click', () => cart.close());
 
-function updateMix(change = 0) {
-  const total = Number(new FormData(mixForm).get('quantity'));
-  const sticks = Math.max(1, Math.min(Number(mixSticks.value) + change, total - 1));
-  mixSticks.value = String(sticks);
-  mixHearts.value = String(total - sticks);
-  for (const button of mixButtons) {
+function updateMix(form, change = 0) {
+  const sticksOut = form.querySelector('.mix-sticks');
+  const heartsOut = form.querySelector('.mix-hearts');
+  const total = Number(new FormData(form).get('quantity'));
+  const sticks = Math.max(1, Math.min(Number(sticksOut.value) + change, total - 1));
+  sticksOut.value = String(sticks);
+  heartsOut.value = String(total - sticks);
+  for (const button of form.querySelectorAll('[data-mix-step]')) {
     const next = sticks + Number(button.dataset.mixStep);
     button.setAttribute('aria-disabled', String(next < 1 || next >= total));
   }
 }
 
-for (const button of mixButtons) {
-  button.addEventListener('click', () => {
-    if (button.getAttribute('aria-disabled') === 'false') updateMix(Number(button.dataset.mixStep));
-  });
+for (const form of mixForms) {
+  for (const button of form.querySelectorAll('[data-mix-step]')) {
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-disabled') === 'false') updateMix(form, Number(button.dataset.mixStep));
+    });
+  }
+  form.addEventListener('change', () => updateMix(form));
+  updateMix(form);
 }
-mixForm.addEventListener('change', () => updateMix());
-updateMix();
+
+function syncDelivery() {
+  const np = checkout.elements.delivery.value === 'np';
+  deliveryNp.hidden = !np;
+  city.required = np;
+  branch.required = np;
+}
+for (const radio of checkout.elements.delivery) radio.addEventListener('change', syncDelivery);
+syncDelivery();
 
 giftWrap.addEventListener('change', () => {
   giftMessage.hidden = !giftWrap.checked;
@@ -163,11 +183,15 @@ productForms.forEach((form) => {
     const size = new FormData(form).get('quantity');
     if (!Object.hasOwn(prices, size)) return;
 
-    const sticks = form === mixForm ? Number(mixSticks.value) : undefined;
+    const sticks = form.hasAttribute('data-mix') ? Number(form.querySelector('.mix-sticks').value) : undefined;
     const existing = items.find((item) => item.product === product && item.size === size && item.sticks === sticks);
     if (existing) existing.count += 1;
     else items.push({ product, size, count: 1, sticks });
 
+    if (product === 'Новорічний набір') {
+      giftWrap.checked = true;
+      giftMessage.hidden = false;
+    }
     updateCart();
     cartNotice.hidden = false;
     document.querySelector('#cart-status').textContent = `У кошику: ${product.toLowerCase()}, ${size} шт.`;
@@ -200,7 +224,16 @@ checkout.addEventListener('submit', async (event) => {
     return;
   }
 
-  const payload = { name, phone, items, gift: giftWrap.checked, note: giftWrap.checked ? giftNote.value.trim() : '' };
+  const np = checkout.elements.delivery.value === 'np';
+  const payload = {
+    name, phone, items,
+    gift: giftWrap.checked,
+    note: giftWrap.checked ? giftNote.value.trim() : '',
+    delivery: np ? 'np' : 'call',
+    city: np ? city.value.trim() : '',
+    branch: np ? branch.value.trim() : '',
+    comment: comment.value.trim(),
+  };
   const snapshot = JSON.stringify(payload);
   if (onlineOrder?.snapshot !== snapshot) onlineOrder = { snapshot, id: crypto.randomUUID() };
   const id = onlineOrder.id;
@@ -232,6 +265,7 @@ checkout.addEventListener('submit', async (event) => {
     if (!result.ok || result.id !== id) throw new Error('Сервер відхилив замовлення: ' + (result.error || 'невідомо'));
     items.length = 0;
     checkout.reset();
+    syncDelivery();
     giftMessage.hidden = true;
     onlineOrder = undefined;
     updateCart();
@@ -248,3 +282,56 @@ checkout.addEventListener('submit', async (event) => {
 });
 
 renderCart();
+
+// Новорічний сезон: банер і картка набору
+function setupSeason() {
+  const now = new Date();
+  const [fm, fd] = NEW_YEAR.from.split('-').map(Number);
+  const [um, ud] = NEW_YEAR.until.split('-').map(Number);
+  const md = (now.getMonth() + 1) * 100 + now.getDate();
+  let on = md >= fm * 100 + fd || md <= um * 100 + ud;
+  let note = '';
+  if (NEW_YEAR.deadline) {
+    const end = new Date(`${NEW_YEAR.deadline}T23:59:59`);
+    if (!Number.isNaN(end.getTime())) {
+      if (now > end) on = false;
+      else note = ` Приймаємо замовлення до ${end.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long' })}.`;
+    }
+  }
+  if (new URLSearchParams(location.search).has('ny')) on = true; // перегляд поза сезоном: ?ny=1
+  document.querySelector('#new-year').hidden = !on;
+  const banner = document.querySelector('#season');
+  banner.hidden = !on;
+  if (on && note) banner.querySelector('span').textContent += note;
+}
+
+function renderReviews() {
+  if (!REVIEWS.length) return;
+  const list = document.querySelector('#review-list');
+  for (const review of REVIEWS) {
+    const figure = document.createElement('figure');
+    const quote = document.createElement('blockquote');
+    const caption = document.createElement('figcaption');
+    quote.textContent = review.text;
+    caption.textContent = review.product ? `${review.name}, ${review.product.toLowerCase()}` : review.name;
+    figure.append(quote, caption);
+    list.append(figure);
+  }
+  document.querySelector('#reviews').hidden = false;
+}
+
+// Кнопка «Написати нам»
+const contactToggle = document.querySelector('#contact-toggle');
+const contactMenu = document.querySelector('#contact-menu');
+function setContact(open) {
+  contactMenu.hidden = !open;
+  contactToggle.setAttribute('aria-expanded', String(open));
+}
+contactToggle.addEventListener('click', () => setContact(contactMenu.hidden));
+document.addEventListener('click', (event) => { if (!event.target.closest('#contact')) setContact(false); });
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !contactMenu.hidden) { setContact(false); contactToggle.focus(); }
+});
+
+setupSeason();
+renderReviews();
